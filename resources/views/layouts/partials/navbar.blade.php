@@ -4,7 +4,7 @@
         <div class="flex justify-between items-center h-20">
             <!-- Logo -->
             <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-                <img src="{{ asset('logo.jpeg') }}" alt="Peniel Tequis" class="h-14 w-14 rounded-full object-cover border border-sky/30 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                <img src="{{ function_exists('setting') && setting('site_logo') ? asset(setting('site_logo')) : asset('logo.jpeg') }}" alt="Peniel Tequis" class="h-14 w-14 rounded-full object-cover border border-sky/30 shadow-sm group-hover:scale-105 transition-transform duration-300">
                 <div class="flex flex-col">
                     <span class="font-serif font-bold text-navy text-xl leading-none">
                         {{ function_exists('setting') ? setting('site_name_short', 'Peniel') : 'Peniel' }}

@@ -42,7 +42,7 @@
 
                 <!-- Brand / Logo -->
                 <div class="flex items-center shrink-0 px-4 gap-3">
-                    <img src="{{ asset('logo.jpeg') }}" alt="Peniel Tequis" class="h-10 w-10 rounded-full object-cover border border-white/10">
+                    <img src="{{ function_exists('setting') && setting('site_logo') ? asset(setting('site_logo')) : asset('logo.jpeg') }}" alt="Peniel Tequis" class="h-10 w-10 rounded-full object-cover border border-white/10">
                     <div>
                         <h1 class="font-serif font-bold text-white leading-none">Peniel</h1>
                         <span class="text-[10px] tracking-wider text-gold font-semibold uppercase">Dashboard</span>
@@ -64,7 +64,7 @@
             <div class="flex flex-col w-64 bg-[#001243] text-white">
                 <!-- Brand / Logo -->
                 <div class="flex items-center h-20 px-6 gap-3 border-b border-white/5">
-                    <img src="{{ asset('logo.jpeg') }}" alt="Peniel Tequis" class="h-12 w-12 rounded-full object-cover border border-white/10">
+                    <img src="{{ function_exists('setting') && setting('site_logo') ? asset(setting('site_logo')) : asset('logo.jpeg') }}" alt="Peniel Tequis" class="h-12 w-12 rounded-full object-cover border border-white/10">
                     <div class="flex flex-col">
                         <h1 class="font-serif font-bold text-white text-lg leading-none">Peniel</h1>
                         <span class="text-[10px] tracking-wider text-gold font-semibold uppercase mt-1">Dashboard</span>

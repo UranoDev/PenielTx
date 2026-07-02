@@ -14,14 +14,14 @@
     <meta property="og:url" content="{{ request()->url() }}">
     <meta property="og:title" content="@yield('title') | {{ setting('site_name_short', 'Peniel') }}">
     <meta property="og:description" content="@yield('meta_description', setting('site_description', 'Iglesia Cristiana Peniel Tequisquiapan - Un lugar para conocer a Dios y caminar en comunidad.'))">
-    <meta property="og:image" content="@yield('meta_image', asset('logo.jpeg'))">
+    <meta property="og:image" content="@yield('meta_image', function_exists('setting') && setting('site_logo') ? asset(setting('site_logo')) : asset('logo.jpeg'))">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ request()->url() }}">
     <meta property="twitter:title" content="@yield('title') | {{ setting('site_name_short', 'Peniel') }}">
     <meta property="twitter:description" content="@yield('meta_description', setting('site_description', 'Iglesia Cristiana Peniel Tequisquiapan - Un lugar para conocer a Dios y caminar en comunidad.'))">
-    <meta property="twitter:image" content="@yield('meta_image', asset('logo.jpeg'))">
+    <meta property="twitter:image" content="@yield('meta_image', function_exists('setting') && setting('site_logo') ? asset(setting('site_logo')) : asset('logo.jpeg'))">
 
     <title>@yield('title') | {{ setting('site_name_short', 'Peniel') }}</title>
 
