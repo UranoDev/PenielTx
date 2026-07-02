@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donaciones y Ofrendas | Peniel Tequis</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#001243',
+                        steel: '#365A7C',
+                        gold: '#D0A352',
+                        sky: '#7A96AE',
+                        light: '#F8F8F8',
+                        dark: '#111827',
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Libre Baskerville', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-dark bg-white antialiased flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="./logo.jpeg" alt="Peniel Tequis" class="h-14 w-14 rounded-full object-cover border border-sky/30 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-navy text-xl leading-none">Peniel</span>
+                        <span class="text-xs font-semibold tracking-wider text-gold uppercase mt-1">Tequisquiapan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium">
+                    <a href="index.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Inicio</a>
+                    <a href="quienes-somos.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">¿Quiénes Somos?</a>
+                    <a href="ministerios.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Ministerios</a>
+                    <a href="recursos.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Recursos</a>
+                    <a href="donaciones.html" class="text-gold border-b-2 border-gold pb-1 transition-colors">Donaciones</a>
+                    <a href="contacto.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Contacto</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="contacto.html#soy-nuevo" class="bg-gold hover:bg-gold/90 text-white font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 text-sm">
+                        <i class="fa-solid fa-door-open mr-2"></i>Soy Nuevo
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-navy hover:text-gold focus:outline-none transition-colors" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-light border-t border-sky/20 transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-3 font-medium shadow-inner">
+                <a href="index.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Inicio</a>
+                <a href="quienes-somos.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">¿Quiénes Somos?</a>
+                <a href="ministerios.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Ministerios</a>
+                <a href="recursos.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Recursos</a>
+                <a href="donaciones.html" class="block px-3 py-2.5 rounded-lg bg-navy text-white font-semibold transition-colors">Donaciones</a>
+                <a href="contacto.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Contacto</a>
+                <div class="pt-2 border-t border-sky/20">
+                    <a href="contacto.html#soy-nuevo" class="block w-full text-center bg-gold hover:bg-gold/90 text-white font-semibold px-4 py-3 rounded-lg shadow-md transition-colors">
+                        <i class="fa-solid fa-door-open mr-2"></i>Soy Nuevo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-navy text-white py-16 sm:py-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1600&auto=format&fit=crop" alt="Donaciones" class="w-full h-full object-cover object-center opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy/95 to-navy"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Mayordomía y Generosidad</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold mb-6">Donaciones y Ofrendas</h1>
+            <p class="text-lg sm:text-xl text-sky-100/80 font-light max-w-2xl mx-auto leading-relaxed">
+                "Cada uno dé como propuso en su corazón: no con tristeza, ni por necesidad, porque Dios ama al dador alegre." — 2 Corintios 9:7
+            </p>
+        </div>
+    </section>
+
+    <!-- TRANSPARENCY & BIBLICAL STATEMENT -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <!-- Transparency text -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Honradez y Confianza</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Administración Fiel y Transparente</h2>
+                    
+                    <p class="text-gray-600 leading-relaxed text-base">
+                        En la <strong>Iglesia Cristiana Peniel Tequis</strong>, creemos que diezmar y ofrendar es un acto de adoración voluntario e íntimo entre el creyente y Dios, que refleja un corazón agradecido y comprometido con la extensión de Su reino.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-base">
+                        Sostenemos un estándar riguroso de rendición de cuentas. Cada recurso financiero recibido se administra meticulosamente mediante un comité de finanzas de la iglesia local, destinándose directamente a los siguientes rubros:
+                    </p>
+
+                    <!-- Core sectors -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex gap-3 items-start">
+                            <div class="h-8 w-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-people-roof text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Mantenimiento del Templo</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Renta, servicios, equipamiento multimedia y aulas de niños.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 items-start">
+                            <div class="h-8 w-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-hand-holding-heart text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Ayuda Social y Comunitaria</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Soporte directo a viudas, familias vulnerables y despensas.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 items-start">
+                            <div class="h-8 w-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-earth-americas text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Misiones Locales</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Apoyo continuo a misioneros en campo y viajes de servicio.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 items-start">
+                            <div class="h-8 w-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-tie text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Sustento Ministerial</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Soporte financiero para el equipo pastoral de tiempo completo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transparency Callout Card -->
+                <div class="lg:col-span-5 bg-light border border-sky/10 p-8 rounded-3xl shadow-xl space-y-6 text-center lg:text-left">
+                    <div class="h-14 w-14 rounded-2xl bg-navy text-white flex items-center justify-center text-2xl mx-auto lg:mx-0 border border-white/10 shadow-md">
+                        <i class="fa-solid fa-scale-balanced text-gold"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-navy">Compromiso Financiero</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Nuestras cuentas son públicas y auditables para los miembros activos de la iglesia. Presentamos reportes semestrales detallados de ingresos y egresos, velando por la absoluta integridad que honra el nombre de Jesús.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GIVING GATEWAYS (METHODS) -->
+    <section class="py-20 bg-light border-t border-sky/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Métodos de Aportación</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Formas de Ofrendar de Manera Segura</h2>
+                <p class="text-gray-600">
+                    Facilitamos el ejercicio de tu mayordomía de manera digital, rápida y confiable. Elige el canal que mejor se adapte a tus necesidades.
+                </p>
+            </div>
+
+            <!-- Gateways Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Bank Transfer Card -->
+                <div class="lg:col-span-6 bg-white border border-sky/10 p-8 rounded-3xl shadow-md space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-navy">Transferencia Bancaria Directa</h3>
+                            <p class="text-xs text-gray-500">Sin comisiones, idónea para transacciones locales</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Account Details Block -->
+                        <div class="bg-light p-5 rounded-2xl border border-sky/5 space-y-3 text-sm">
+                            <div class="flex justify-between items-center border-b border-sky/10 pb-2">
+                                <span class="text-gray-500">Banco:</span>
+                                <strong class="text-navy">BBVA Bancomer</strong>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-sky/10 pb-2">
+                                <span class="text-gray-500">Beneficiario:</span>
+                                <strong class="text-navy">Iglesia Cristiana Peniel Tequis A.C.</strong>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-sky/10 pb-2">
+                                <span class="text-gray-500">Cuenta CLABE:</span>
+                                <div class="flex items-center gap-2">
+                                    <strong class="text-navy font-mono" id="clabe-number">0123 4567 8901 2345 67</strong>
+                                    <button onclick="copyClabe()" class="text-gold hover:text-navy transition-colors" title="Copiar CLABE" aria-label="Copiar CLABE">
+                                        <i class="fa-regular fa-copy text-sm" id="copy-icon"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center pb-1">
+                                <span class="text-gray-500">Concepto de pago:</span>
+                                <span class="text-gray-700 italic">Diezmo / Ofrenda</span>
+                            </div>
+                        </div>
+
+                        <!-- Notification -->
+                        <div class="flex gap-2.5 text-xs text-gray-500 leading-relaxed">
+                            <i class="fa-solid fa-circle-info text-gold mt-0.5 shrink-0"></i>
+                            <span>Una vez realizada tu transferencia, si deseas un comprobante fiscal o un recibo de control, puedes enviar tu captura de pantalla de SPEI directamente a nuestro WhatsApp oficial o por correo.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Stripe Credit Card Mockup -->
+                <div class="lg:col-span-6 bg-white border border-sky/10 p-8 rounded-3xl shadow-md space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-regular fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-navy">Pago en Línea con Tarjeta</h3>
+                            <p class="text-xs text-gray-500">Ofrenda segura vía Stripe / PayPal en segundos</p>
+                        </div>
+                    </div>
+
+                    <!-- Fictional Credit Card Form Mockup -->
+                    <form class="space-y-4 pt-2" onsubmit="event.preventDefault(); alert('¡Gracias! Esta es una simulación del diseño estático de pasarela de pago. Se conectará con el backend de Laravel 13 una vez programado.');">
+                        <!-- Amount -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Monto de la Ofrenda (MXN):</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-semibold">$</span>
+                                <input type="number" placeholder="0.00" required class="w-full pl-8 pr-4 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm font-semibold text-navy">
+                            </div>
+                        </div>
+
+                        <!-- Card Info -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Titular de la Tarjeta:</label>
+                            <input type="text" placeholder="Nombre como aparece en la tarjeta" required class="w-full px-4 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Número de Tarjeta:</label>
+                                <div class="relative">
+                                    <input type="text" placeholder="0000 0000 0000 0000" required class="w-full px-4 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm font-mono">
+                                    <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Vence:</label>
+                                    <input type="text" placeholder="MM/AA" required class="w-full px-3 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm text-center font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">CVV:</label>
+                                    <input type="password" placeholder="***" required class="w-full px-3 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm text-center font-mono">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gold hover:bg-gold/90 text-white font-bold py-3.5 px-4 rounded-xl text-center flex items-center justify-center gap-2 shadow-lg hover:shadow-gold/20 transition-all">
+                            <i class="fa-solid fa-lock-open text-sm"></i> Realizar Ofrenda Segura
+                        </button>
+
+                        <p class="text-[10px] text-gray-400 text-center flex items-center justify-center gap-1.5 pt-1">
+                            <i class="fa-solid fa-shield text-emerald-500"></i> Conexión encriptada con encriptación SSL de 256 bits.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & WHATSAPP INTEGRATION -->
+    <footer class="bg-[#040C22] text-gray-400 pt-16 pb-8 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- CTA WhatsApp Section (Integrated inside footer) -->
+            <div class="bg-gradient-to-r from-navy via-[#071333] to-[#0a1840] rounded-3xl p-8 sm:p-10 border border-white/10 shadow-2xl mb-16 flex flex-col lg:flex-row justify-between items-center gap-8 relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 h-32 w-32 bg-whatsapp/10 rounded-full blur-2xl"></div>
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-2">¿Tienes preguntas o necesitas oración?</h3>
+                    <p class="text-sm text-sky-100/70 max-w-xl">
+                        Nuestros pastores y líderes están listos para escucharte y orar por ti de manera absolutamente privada. Escríbenos directamente por WhatsApp.
+                    </p>
+                </div>
+                <a href="https://wa.me/52123456789" target="_blank" class="bg-whatsapp hover:bg-whatsapp/90 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-whatsapp/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 text-base shrink-0">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Conversa con un Pastor
+                </a>
+            </div>
+
+            <!-- Footer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Branding & Logo -->
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <img src="./logo.jpeg" alt="Peniel Tequis" class="h-12 w-12 rounded-full object-cover border border-white/10">
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-white text-lg leading-none">Peniel</span>
+                            <span class="text-[10px] font-semibold tracking-wider text-gold uppercase mt-1">Tequisquiapan</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Una comunidad cristiana en Tequisquiapan, Querétaro. Un lugar consagrado a compartir la verdad del evangelio y el amor sanador de Jesús.
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="https://facebook.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a href="index.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Inicio</a></li>
+                        <li><a href="quienes-somos.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">¿Quiénes Somos?</a></li>
+                        <li><a href="ministerios.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Ministerios</a></li>
+                        <li><a href="recursos.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Recursos Multimedia</a></li>
+                        <li><a href="donaciones.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Generosidad / Ofrendar</a></li>
+                        <li><a href="contacto.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Contacto y Consejería</a></li>
+                    </ul>
+                </div>
+
+                <!-- Meeting Times -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Horarios de Reunión</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                            <div>
+                                <span class="font-medium text-white block">Domingos</span>
+                                <span class="text-xs text-gray-500">Servicio General / Niños</span>
+                            </div>
+                            <span class="text-gold font-semibold">11:00 AM</span>
+                        </li>
+                        <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                            <div>
+                                <span class="font-medium text-white block">Miércoles</span>
+                                <span class="text-xs text-gray-500">Estudio de la Biblia</span>
+                            </div>
+                            <span class="text-gold font-semibold">07:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Official Contact -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Información Oficial</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1 shrink-0"></i>
+                            <span>Tequisquiapan, Querétaro, México.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-envelope text-gold mt-1 shrink-0"></i>
+                            <a href="mailto:contacto@penieltequis.org" class="hover:text-white transition-colors">contacto@penieltequis.org</a>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-phone text-gold mt-1 shrink-0"></i>
+                            <span class="text-gray-300">Oficina: +52 414 123 4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Iglesia Cristiana Peniel Tequisquiapan. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white">Aviso de Privacidad</a>
+                    <a href="#" class="hover:text-white">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/52123456789" target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-50 bg-whatsapp hover:bg-whatsapp/90 text-white h-14 w-14 rounded-full shadow-lg hover:shadow-whatsapp/40 flex items-center justify-center text-2xl hover:-translate-y-0.5 transition-all duration-300 group focus:outline-none focus:ring-4 focus:ring-whatsapp/40"
+       aria-label="Conversa con un pastor por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-full mr-3 whitespace-nowrap bg-navy text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-300 hidden sm:block">Conversa con un Pastor</span>
+    </a>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        function copyClabe() {
+            const clabe = document.getElementById('clabe-number').innerText;
+            navigator.clipboard.writeText(clabe.replace(/\s/g, '')); // Copy clean number without spaces
+            
+            // Toggle Icon to checkmark
+            const icon = document.getElementById('copy-icon');
+            icon.classList.remove('fa-regular', 'fa-copy');
+            icon.classList.add('fa-solid', 'fa-check', 'text-emerald-500');
+            
+            // Revert icon after 2 seconds
+            setTimeout(() => {
+                icon.classList.remove('fa-solid', 'fa-check', 'text-emerald-500');
+                icon.classList.add('fa-regular', 'fa-copy');
+            }, 2000);
+        }
+
+        // Mobile Menu Script
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                const isOpen = !menu.classList.contains('hidden');
+                
+                // Toggle Icon
+                if (isOpen) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

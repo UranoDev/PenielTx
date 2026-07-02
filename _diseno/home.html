@@ -1,0 +1,535 @@
+{{-- resources/views/welcome.blade.php --}}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Peniel Tequis | Iglesia Cristiana en Tequisquiapan</title>
+
+    {{-- Fonts --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        :root {
+            --navy: #001243;
+            --steel: #365A7C;
+            --gold: #D0A352;
+            --sky: #7A96AE;
+            --light: #F8F8F8;
+            --dark: #111827;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Libre Baskerville', serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 999px;
+            display: inline-block;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            opacity: .92;
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255,255,255,.4);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 999px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            color: #6B7280;
+            max-width: 700px;
+            line-height: 1.8;
+        }
+
+        .grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.06);
+        }
+
+        .hero {
+            min-height: 100vh;
+            background:
+                    linear-gradient(rgba(0,18,67,.88), rgba(0,18,67,.88)),
+                    url('https://images.unsplash.com/photo-1519491050282-cf00c82424b4?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-logo {
+            width: 120px;
+            margin-bottom: 30px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,.86);
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .welcome-section {
+            background: var(--light);
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            align-items: center;
+            gap: 60px;
+        }
+
+        .welcome-image {
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .welcome-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .schedule {
+            background: var(--navy);
+            color: white;
+        }
+
+        .schedule-cards {
+            margin-top: 50px;
+        }
+
+        .schedule-card {
+            background: rgba(255,255,255,.08);
+            padding: 30px;
+            border-radius: 24px;
+            backdrop-filter: blur(8px);
+        }
+
+        .schedule-card h3 {
+            margin-top: 0;
+            color: var(--gold);
+        }
+
+        .ministries {
+            background: white;
+        }
+
+        .ministry-card {
+            border-top: 4px solid var(--gold);
+        }
+
+        .message-section {
+            background: linear-gradient(to bottom right, var(--steel), var(--navy));
+            color: white;
+            text-align: center;
+        }
+
+        .message-box {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .video-placeholder {
+            margin-top: 40px;
+            background: rgba(255,255,255,.08);
+            border-radius: 30px;
+            padding: 80px 20px;
+        }
+
+        .footer {
+            background: #07112B;
+            color: rgba(255,255,255,.7);
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+        }
+
+        .footer h4 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,.7);
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 70px 0;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{{-- HERO --}}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            {{-- Reemplaza por tu logo --}}
+            <img
+                    src="{{ asset('images/logo-peniel.png') }}"
+                    alt="Peniel Tequis"
+                    class="hero-logo"
+            >
+
+            <h1 class="hero-title">
+                Un lugar para conocer a Dios y caminar en comunidad.
+            </h1>
+
+            <p class="hero-text">
+                Somos una iglesia cristiana en Tequisquiapan, Querétaro.
+                Un espacio para crecer en la fe, encontrar esperanza y vivir el evangelio juntos.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#horarios" class="btn-primary">
+                    Planifica tu visita
+                </a>
+
+                <a href="#predicas" class="btn-secondary">
+                    Ver prédicas
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{{-- BIENVENIDA --}}
+<section class="section welcome-section">
+    <div class="container">
+
+        <div class="welcome-grid">
+
+            <div>
+                <h2 class="section-title">
+                    Bienvenido a Peniel Tequis
+                </h2>
+
+                <p class="section-subtitle">
+                    Creemos en Jesús, en el poder de la Biblia y en hacer vida juntos.
+                    No importa si estás comenzando en la fe o si llevas años caminando con Dios,
+                    aquí hay un lugar para ti y tu familia.
+                </p>
+            </div>
+
+            <div class="welcome-image">
+                <img
+                        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1200&auto=format&fit=crop"
+                        alt="Comunidad Peniel"
+                >
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{{-- HORARIOS --}}
+<section class="section schedule" id="horarios">
+    <div class="container">
+
+        <h2 class="section-title">
+            Horarios y ubicación
+        </h2>
+
+        <p class="section-subtitle" style="color: rgba(255,255,255,.7)">
+            Nos encantará recibirte.
+        </p>
+
+        <div class="grid grid-3 schedule-cards">
+
+            <div class="schedule-card">
+                <h3>Domingos</h3>
+
+                <p>
+                    Reunión general<br>
+                    11:00 AM
+                </p>
+            </div>
+
+            <div class="schedule-card">
+                <h3>Miércoles</h3>
+
+                <p>
+                    Estudio bíblico<br>
+                    7:00 PM
+                </p>
+            </div>
+
+            <div class="schedule-card">
+                <h3>Ubicación</h3>
+
+                <p>
+                    Tequisquiapan, Querétaro
+                </p>
+
+                <a href="#" style="color: var(--gold)">
+                    Cómo llegar →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{{-- QUÉ ESPERAR --}}
+<section class="section">
+    <div class="container">
+
+        <h2 class="section-title">
+            ¿Qué puedes esperar?
+        </h2>
+
+        <div class="grid grid-3" style="margin-top: 50px">
+
+            <div class="card">
+                <h3>Alabanza</h3>
+
+                <p>
+                    Música congregacional contemporánea enfocada en adorar a Jesús.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Enseñanza bíblica</h3>
+
+                <p>
+                    Mensajes prácticos y centrados en la Palabra de Dios.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Comunidad</h3>
+
+                <p>
+                    Personas reales caminando juntas en fe, gracia y esperanza.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{{-- PREDICACIÓN --}}
+<section class="section message-section" id="predicas">
+    <div class="container">
+
+        <div class="message-box">
+
+            <h2 class="section-title">
+                Último mensaje
+            </h2>
+
+            <p class="section-subtitle" style="color: rgba(255,255,255,.8); margin:auto;">
+                Comparte, escucha y profundiza en la Palabra.
+            </p>
+
+            <div class="video-placeholder">
+                🎥 Aquí puedes insertar un iframe de YouTube
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{{-- MINISTERIOS --}}
+<section class="section ministries">
+    <div class="container">
+
+        <h2 class="section-title">
+            Comunidad y ministerios
+        </h2>
+
+        <div class="grid grid-3" style="margin-top: 50px">
+
+            <div class="card ministry-card">
+                <h3>Niños</h3>
+
+                <p>
+                    Enseñanza bíblica y actividades para los más pequeños.
+                </p>
+            </div>
+
+            <div class="card ministry-card">
+                <h3>Jóvenes</h3>
+
+                <p>
+                    Espacios para crecer, conectar y servir.
+                </p>
+            </div>
+
+            <div class="card ministry-card">
+                <h3>Familias</h3>
+
+                <p>
+                    Fortaleciendo hogares con principios bíblicos.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{{-- CTA --}}
+<section class="section" style="background: var(--light)">
+    <div class="container" style="text-align:center">
+
+        <h2 class="section-title">
+            Nos encantará conocerte
+        </h2>
+
+        <p class="section-subtitle" style="margin:auto">
+            Si tienes preguntas, necesitas oración o deseas visitarnos,
+            estaremos felices de ayudarte.
+        </p>
+
+        <div style="margin-top:40px">
+            <a href="#" class="btn-primary">
+                Contactar por WhatsApp
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{{-- FOOTER --}}
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h4>Peniel Tequis</h4>
+
+                <p>
+                    Iglesia cristiana en Tequisquiapan, Querétaro.
+                </p>
+            </div>
+
+            <div>
+                <h4>Horarios</h4>
+
+                <p>Domingo · 11:00 AM</p>
+                <p>Miércoles · 7:00 PM</p>
+            </div>
+
+            <div>
+                <h4>Contacto</h4>
+
+                <p>contacto@penieltequis.org</p>
+                <p>WhatsApp</p>
+            </div>
+
+            <div>
+                <h4>Redes</h4>
+
+                <p>
+                    <a href="#">Facebook</a>
+                </p>
+
+                <p>
+                    <a href="#">Instagram</a>
+                </p>
+
+                <p>
+                    <a href="#">YouTube</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

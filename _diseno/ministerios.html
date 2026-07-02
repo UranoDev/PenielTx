@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministerios y Células | Peniel Tequis</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#001243',
+                        steel: '#365A7C',
+                        gold: '#D0A352',
+                        sky: '#7A96AE',
+                        light: '#F8F8F8',
+                        dark: '#111827',
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Libre Baskerville', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-dark bg-white antialiased flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="./logo.jpeg" alt="Peniel Tequis" class="h-14 w-14 rounded-full object-cover border border-sky/30 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-navy text-xl leading-none">Peniel</span>
+                        <span class="text-xs font-semibold tracking-wider text-gold uppercase mt-1">Tequisquiapan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium">
+                    <a href="index.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Inicio</a>
+                    <a href="quienes-somos.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">¿Quiénes Somos?</a>
+                    <a href="ministerios.html" class="text-gold border-b-2 border-gold pb-1 transition-colors">Ministerios</a>
+                    <a href="recursos.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Recursos</a>
+                    <a href="donaciones.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Donaciones</a>
+                    <a href="contacto.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Contacto</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="contacto.html#soy-nuevo" class="bg-gold hover:bg-gold/90 text-white font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 text-sm">
+                        <i class="fa-solid fa-door-open mr-2"></i>Soy Nuevo
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-navy hover:text-gold focus:outline-none transition-colors" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-light border-t border-sky/20 transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-3 font-medium shadow-inner">
+                <a href="index.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Inicio</a>
+                <a href="quienes-somos.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">¿Quiénes Somos?</a>
+                <a href="ministerios.html" class="block px-3 py-2.5 rounded-lg bg-navy text-white font-semibold transition-colors">Ministerios</a>
+                <a href="recursos.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Recursos</a>
+                <a href="donaciones.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Donaciones</a>
+                <a href="contacto.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Contacto</a>
+                <div class="pt-2 border-t border-sky/20">
+                    <a href="contacto.html#soy-nuevo" class="block w-full text-center bg-gold hover:bg-gold/90 text-white font-semibold px-4 py-3 rounded-lg shadow-md transition-colors">
+                        <i class="fa-solid fa-door-open mr-2"></i>Soy Nuevo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-navy text-white py-16 sm:py-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1600&auto=format&fit=crop" alt="Ministerios" class="w-full h-full object-cover object-center opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy/95 to-navy"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Haciendo vida en comunidad</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold mb-6">Comunidad y Ministerios</h1>
+            <p class="text-lg sm:text-xl text-sky-100/80 font-light max-w-2xl mx-auto leading-relaxed">
+                Descubre los diversos espacios diseñados para cultivar la fe, crecer en comunión y poner tus dones al servicio de los demás.
+            </p>
+        </div>
+    </section>
+
+    <!-- KIDS & YOUTH MAIN MINISTRIES -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+            
+            <!-- Peniel Kids (Niños) -->
+            <div id="kids" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-500/10 text-amber-600 font-bold text-xs uppercase px-3 py-1 rounded-full border border-amber-500/20">
+                        <i class="fa-solid fa-child-reaching"></i> De 2 a 11 Años
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Peniel Kids: Nuestro Ministerio de Niños</h2>
+                    
+                    <p class="text-gray-600 leading-relaxed">
+                        En la Iglesia Peniel, los niños no son el futuro, ¡son el presente! Nos tomamos muy en serio su crecimiento espiritual. Por ello, hemos diseñado clases bíblicas dinámicas e interactivas adaptadas estrictamente a su edad.
+                    </p>
+
+                    <!-- Security highlights -->
+                    <div class="bg-light p-6 rounded-2xl border border-sky/10 space-y-4">
+                        <h4 class="font-serif font-bold text-navy text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-gold"></i> Seguridad y Confianza ante todo:
+                        </h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Maestras Capacitadas
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Registro de Entrada/Salida
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Aulas Climatizadas y Seguras
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500"></i> Material Didáctico Visual
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="text-sm text-gray-500 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-gold"></i>
+                        <span><strong>Horario:</strong> Todos los domingos a las 11:00 AM (Durante el servicio general)</span>
+                    </div>
+                </div>
+
+                <!-- Kids image collage card -->
+                <div class="lg:col-span-6 relative">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-amber-400 to-gold rounded-3xl blur opacity-20"></div>
+                    <div class="relative bg-white p-3 rounded-3xl shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?q=80&w=1200&auto=format&fit=crop" alt="Peniel Kids" class="w-full rounded-2xl object-cover h-[380px]">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jóvenes Peniel (Youth) -->
+            <div id="jovenes" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pt-8">
+                <!-- Image left for layout rhythm -->
+                <div class="lg:col-span-6 order-last lg:order-first relative">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-indigo-500 to-steel rounded-3xl blur opacity-20"></div>
+                    <div class="relative bg-white p-3 rounded-3xl shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop" alt="Jóvenes Peniel" class="w-full rounded-2xl object-cover h-[380px]">
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-flex items-center gap-1.5 bg-indigo-500/10 text-indigo-600 font-bold text-xs uppercase px-3 py-1 rounded-full border border-indigo-500/20">
+                        <i class="fa-solid fa-user-group"></i> Adolescentes y Jóvenes
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy">Jóvenes Peniel: Conectando y Creciendo</h2>
+                    
+                    <p class="text-gray-600 leading-relaxed">
+                        Entendemos los enormes desafíos que enfrentan los jóvenes hoy en día. Ofrecemos una comunidad inclusiva, libre de religiosidad legalista, donde se discuten preguntas reales, se fomenta el servicio comunitario y se entabla una amistad saludable cimentada en Cristo.
+                    </p>
+
+                    <div class="bg-light p-6 rounded-2xl border border-sky/10 space-y-3">
+                        <h4 class="font-serif font-bold text-navy text-sm"><i class="fa-solid fa-star text-gold mr-2"></i>Nuestras Actividades:</h4>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Organizamos reuniones semanales de estudio juvenil, noches de fogata y comunión, campamentos anuales, talleres de liderazgo y viajes de ayuda social y misiones.
+                        </p>
+                    </div>
+
+                    <div class="text-sm text-gray-500 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-gold"></i>
+                        <span><strong>Horario:</strong> Sábados alternos a las 06:00 PM en el templo</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CELL GROUPS (CÉLULAS EN HOGARES) -->
+    <section id="celulas" class="py-20 bg-light border-t border-sky/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <div class="lg:col-span-7">
+                    <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">El Núcleo de Discipulado</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Células y Grupos Pequeños</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        No fuimos creados para vivir aislados. El verdadero crecimiento cristiano sucede en círculos, no en filas. Nuestras <strong>Células</strong> son grupos pequeños que se reúnen semanalmente en hogares de Tequisquiapan para repasar el mensaje del domingo, orar intensamente por necesidades mutuas y hacer comunidad íntima y genuina.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 lg:text-right">
+                    <!-- Call to action to ask for cell assignment -->
+                    <a href="contacto.html" class="bg-gold hover:bg-gold/90 text-white font-bold px-8 py-4 rounded-full shadow-md inline-flex items-center gap-2 hover:-translate-y-0.5 transition-all">
+                        <i class="fa-solid fa-house-chimney"></i> Unirme a una Célula
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cells Mockup Grid (With simulated backend scheduling) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cell 1 -->
+                <div class="bg-white p-6 rounded-3xl border border-sky/10 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-gold/15 text-gold font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Zona Centro</span>
+                            <!-- Icon -->
+                            <i class="fa-solid fa-people-roof text-sky-300 text-lg"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-navy">Célula Centro: Familia Martínez</h3>
+                        <p class="text-xs text-gray-500">Ubicación aproximada: Cerca de la Plaza Principal</p>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            Un grupo enfocado en matrimonios jóvenes y familias, discutiendo principios de crianza bíblica y finanzas familiares.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-sky/10 flex justify-between items-center text-xs">
+                        <span class="text-gray-400 font-semibold uppercase tracking-wider">Martes 08:00 PM</span>
+                        <span class="text-gold font-bold">
+                            {{-- Placeholder for Laravel calculated next date --}}
+                            Siguiente: Martes
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cell 2 -->
+                <div class="bg-white p-6 rounded-3xl border border-sky/10 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-gold/15 text-gold font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Zona Nte (La Magdalena)</span>
+                            <!-- Icon -->
+                            <i class="fa-solid fa-people-roof text-sky-300 text-lg"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-navy">Célula La Magdalena: Diana & Pedro</h3>
+                        <p class="text-xs text-gray-500">Ubicación aproximada: Col. La Magdalena</p>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            Un grupo mixto, ideal para jóvenes profesionales y solteros que buscan profundizar sistemáticamente en estudios bíblicos específicos.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-sky/10 flex justify-between items-center text-xs">
+                        <span class="text-gray-400 font-semibold uppercase tracking-wider">Jueves 07:30 PM</span>
+                        <span class="text-gold font-bold">
+                            {{-- Placeholder for Laravel calculated next date --}}
+                            Siguiente: Jueves
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Cell 3 -->
+                <div class="bg-white p-6 rounded-3xl border border-sky/10 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[10px] bg-gold/15 text-gold font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Zona Oriente</span>
+                            <!-- Icon -->
+                            <i class="fa-solid fa-people-roof text-sky-300 text-lg"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-navy">Célula Oriente: Familia Ortega</h3>
+                        <p class="text-xs text-gray-500">Ubicación aproximada: Fracc. Hacienda Grande</p>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            Abierto a toda la familia. Se caracteriza por un tiempo de alabanza acústica y un enfoque muy marcado en la oración intercesora comunitaria.
+                        </p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-sky/10 flex justify-between items-center text-xs">
+                        <span class="text-gray-400 font-semibold uppercase tracking-wider">Viernes 08:00 PM</span>
+                        <span class="text-gold font-bold">
+                            {{-- Placeholder for Laravel calculated next date --}}
+                            Siguiente: Viernes
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE MINISTRIES (ALABANZA, UJIERES, ACCIÓN SOCIAL) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Sirviendo Juntos</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Ministerios de Servicio</h2>
+                <p class="text-gray-600">
+                    Creemos que cada creyente ha sido dotado por el Espíritu Santo con talentos especiales destinados a servir y bendecir al cuerpo de la iglesia.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Music/Praise -->
+                <div class="bg-light p-8 rounded-3xl border border-sky/5 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-12 w-12 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-guitar"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy mb-3">Alabanza y Música</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        Compuesto por músicos, salmistas e ingenieros de audio/video enfocados en guiar con excelencia a la congregación en un ambiente de adoración contemporáneo y ordenado.
+                    </p>
+                    <span class="text-xs text-steel font-semibold"><i class="fa-solid fa-circle-info mr-1 text-gold"></i> Requiere audición técnica</span>
+                </div>
+
+                <!-- Ushers (Ujieres) -->
+                <div class="bg-light p-8 rounded-3xl border border-sky/5 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-12 w-12 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy mb-3">Ujieres y Bienvenida</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        La primera sonrisa que ves al llegar. Este equipo gestiona el protocolo de bienvenida, acomodo de asistentes, seguridad vial y orden logístico durante las reuniones dominicales.
+                    </p>
+                    <span class="text-xs text-steel font-semibold"><i class="fa-solid fa-circle-info mr-1 text-gold"></i> Abierto a capacitación inicial</span>
+                </div>
+
+                <!-- Social action / Missions -->
+                <div class="bg-light p-8 rounded-3xl border border-sky/5 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-12 w-12 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-xl mb-6">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-navy mb-3">Acción Social y Misiones</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        El amor de Jesús en acción práctica. Coordinamos entrega de despensas, ayuda a familias vulnerables de comunidades rurales aledañas a Tequisquiapan, y apoyo misionero continuo.
+                    </p>
+                    <span class="text-xs text-steel font-semibold"><i class="fa-solid fa-circle-info mr-1 text-gold"></i> Abierto a voluntarios continuos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & WHATSAPP INTEGRATION -->
+    <footer class="bg-[#040C22] text-gray-400 pt-16 pb-8 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- CTA WhatsApp Section (Integrated inside footer) -->
+            <div class="bg-gradient-to-r from-navy via-[#071333] to-[#0a1840] rounded-3xl p-8 sm:p-10 border border-white/10 shadow-2xl mb-16 flex flex-col lg:flex-row justify-between items-center gap-8 relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 h-32 w-32 bg-whatsapp/10 rounded-full blur-2xl"></div>
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-2">¿Tienes preguntas o necesitas oración?</h3>
+                    <p class="text-sm text-sky-100/70 max-w-xl">
+                        Nuestros pastores y líderes están listos para escucharte y orar por ti de manera absolutamente privada. Escríbenos directamente por WhatsApp.
+                    </p>
+                </div>
+                <a href="https://wa.me/52123456789" target="_blank" class="bg-whatsapp hover:bg-whatsapp/90 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-whatsapp/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 text-base shrink-0">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Conversa con un Pastor
+                </a>
+            </div>
+
+            <!-- Footer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Branding & Logo -->
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <img src="./logo.jpeg" alt="Peniel Tequis" class="h-12 w-12 rounded-full object-cover border border-white/10">
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-white text-lg leading-none">Peniel</span>
+                            <span class="text-[10px] font-semibold tracking-wider text-gold uppercase mt-1">Tequisquiapan</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Una comunidad cristiana en Tequisquiapan, Querétaro. Un lugar consagrado a compartir la verdad del evangelio y el amor sanador de Jesús.
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="https://facebook.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a href="index.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Inicio</a></li>
+                        <li><a href="quienes-somos.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">¿Quiénes Somos?</a></li>
+                        <li><a href="ministerios.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Ministerios</a></li>
+                        <li><a href="recursos.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Recursos Multimedia</a></li>
+                        <li><a href="donaciones.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Generosidad / Ofrendar</a></li>
+                        <li><a href="contacto.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Contacto y Consejería</a></li>
+                    </ul>
+                </div>
+
+                <!-- Meeting Times -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Horarios de Reunión</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                            <div>
+                                <span class="font-medium text-white block">Domingos</span>
+                                <span class="text-xs text-gray-500">Servicio General / Niños</span>
+                            </div>
+                            <span class="text-gold font-semibold">11:00 AM</span>
+                        </li>
+                        <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                            <div>
+                                <span class="font-medium text-white block">Miércoles</span>
+                                <span class="text-xs text-gray-500">Estudio de la Biblia</span>
+                            </div>
+                            <span class="text-gold font-semibold">07:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Official Contact -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Información Oficial</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1 shrink-0"></i>
+                            <span>Tequisquiapan, Querétaro, México.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-envelope text-gold mt-1 shrink-0"></i>
+                            <a href="mailto:contacto@penieltequis.org" class="hover:text-white transition-colors">contacto@penieltequis.org</a>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-phone text-gold mt-1 shrink-0"></i>
+                            <span class="text-gray-300">Oficina: +52 414 123 4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Iglesia Cristiana Peniel Tequisquiapan. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white">Aviso de Privacidad</a>
+                    <a href="#" class="hover:text-white">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/52123456789" target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-50 bg-whatsapp hover:bg-whatsapp/90 text-white h-14 w-14 rounded-full shadow-lg hover:shadow-whatsapp/40 flex items-center justify-center text-2xl hover:-translate-y-0.5 transition-all duration-300 group focus:outline-none focus:ring-4 focus:ring-whatsapp/40"
+       aria-label="Conversa con un pastor por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-full mr-3 whitespace-nowrap bg-navy text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-300 hidden sm:block">Conversa con un Pastor</span>
+    </a>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                const isOpen = !menu.classList.contains('hidden');
+                
+                // Toggle Icon
+                if (isOpen) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto y Consejería | Peniel Tequis</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#001243',
+                        steel: '#365A7C',
+                        gold: '#D0A352',
+                        sky: '#7A96AE',
+                        light: '#F8F8F8',
+                        dark: '#111827',
+                        whatsapp: '#25D366',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Libre Baskerville', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-dark bg-white antialiased flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="./logo.jpeg" alt="Peniel Tequis" class="h-14 w-14 rounded-full object-cover border border-sky/30 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-navy text-xl leading-none">Peniel</span>
+                        <span class="text-xs font-semibold tracking-wider text-gold uppercase mt-1">Tequisquiapan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium">
+                    <a href="index.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Inicio</a>
+                    <a href="quienes-somos.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">¿Quiénes Somos?</a>
+                    <a href="ministerios.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Ministerios</a>
+                    <a href="recursos.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Recursos</a>
+                    <a href="donaciones.html" class="text-steel hover:text-navy hover:border-b-2 hover:border-sky/50 pb-1 transition-all">Donaciones</a>
+                    <a href="contacto.html" class="text-gold border-b-2 border-gold pb-1 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center">
+                    <a href="contacto.html#soy-nuevo" class="bg-gold hover:bg-gold/90 text-white font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 text-sm">
+                        <i class="fa-solid fa-door-open mr-2"></i>Soy Nuevo
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-navy hover:text-gold focus:outline-none transition-colors" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-light border-t border-sky/20 transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-3 font-medium shadow-inner">
+                <a href="index.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Inicio</a>
+                <a href="quienes-somos.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">¿Quiénes Somos?</a>
+                <a href="ministerios.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Ministerios</a>
+                <a href="recursos.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Recursos</a>
+                <a href="donaciones.html" class="block px-3 py-2.5 rounded-lg text-steel hover:bg-sky/10 hover:text-navy transition-colors">Donaciones</a>
+                <a href="contacto.html" class="block px-3 py-2.5 rounded-lg bg-navy text-white font-semibold transition-colors">Contacto</a>
+                <div class="pt-2 border-t border-sky/20">
+                    <a href="contacto.html#soy-nuevo" class="block w-full text-center bg-gold hover:bg-gold/90 text-white font-semibold px-4 py-3 rounded-lg shadow-md transition-colors">
+                        <i class="fa-solid fa-door-open mr-2"></i>Soy Nuevo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-navy text-white py-16 sm:py-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=1600&auto=format&fit=crop" alt="Contacto" class="w-full h-full object-cover object-center opacity-15">
+            <div class="absolute inset-0 bg-gradient-to-b from-navy/95 to-navy"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Estamos para servirte</span>
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold mb-6">Contacto y Consejería</h1>
+            <p class="text-lg sm:text-xl text-sky-100/80 font-light max-w-2xl mx-auto leading-relaxed">
+                Ponte en contacto con nuestro equipo, comparte tus peticiones de oración o agenda una consejería pastoral privada.
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTACT & PRAYER FORM SECTION -->
+    <section class="py-20 bg-white" id="soy-nuevo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Left: Contact Details & Map -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Canales Oficiales</span>
+                        <h2 class="font-serif text-3xl font-bold text-navy">Datos de Contacto</h2>
+                        <p class="text-gray-600 mt-2 text-sm">No dudes en llamarnos, escribirnos o visitarnos en nuestras instalaciones.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex gap-4 items-start">
+                            <div class="h-10 w-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Dirección Física</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Tequisquiapan, Querétaro, México.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="h-10 w-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Correo Electrónico</h4>
+                                <a href="mailto:contacto@penieltequis.org" class="text-xs text-steel hover:text-navy transition-colors mt-0.5 block">contacto@penieltequis.org</a>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4 items-start">
+                            <div class="h-10 w-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-navy text-sm">Teléfono de Oficina</h4>
+                                <p class="text-xs text-gray-500 mt-0.5">Lunes a Viernes · 9:00 AM a 2:00 PM <br>+52 414 123 4567</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Card -->
+                    <div class="bg-light p-4 rounded-3xl border border-sky/15">
+                        <div class="bg-slate-900 rounded-2xl overflow-hidden h-[240px] relative group border border-sky/5 shadow-inner">
+                            <div class="absolute inset-0 bg-slate-800 flex flex-col items-center justify-center text-center p-4">
+                                <i class="fa-solid fa-map-location-dot text-4xl text-sky/50 mb-3"></i>
+                                <span class="text-sm font-semibold text-sky-200">Mapa de Localización</span>
+                                <span class="text-xs text-sky-100/50 mt-1">Conectado con la API de Google Maps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Prayer Request Form (High Fidelity) -->
+                <div class="lg:col-span-7 bg-light border border-sky/15 p-8 sm:p-10 rounded-3xl shadow-xl space-y-6">
+                    <div>
+                        <span class="text-xs bg-gold/15 text-gold font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block">Refugio Espiritual</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-3">Petición de Oración Confidencial</h3>
+                        <p class="text-gray-600 text-sm mt-1 leading-relaxed">
+                            ¿Estás atravesando por una dificultad de salud, familiar o laboral? Nuestro equipo pastoral y red de intercesores orará por ti de forma 100% privada y confidencial.
+                        </p>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form class="space-y-4 pt-2" onsubmit="event.preventDefault(); alert('¡Gracias por confiar en nosotros! Tu petición de oración ha sido simulada de forma exitosa. Se enviará a base de datos o correo pastoral una vez programado el backend de Laravel.');">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Nombre completo (Opcional):</label>
+                                <input type="text" placeholder="Deja en blanco para ser anónimo" class="w-full px-4 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Medio de contacto (Opcional):</label>
+                                <input type="text" placeholder="Teléfono o Correo" class="w-full px-4 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-steel mb-2">Detalle de tu Petición / Necesidad:</label>
+                            <textarea rows="4" required placeholder="Describe brevemente tu situación para poder interceder por ti..." class="w-full px-4 py-3 rounded-xl border border-sky/15 focus:outline-none focus:border-gold text-sm bg-white resize-none"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-2.5 text-xs text-gray-500 bg-white p-4 rounded-xl border border-sky/5 shadow-inner">
+                            <i class="fa-solid fa-lock text-gold mt-0.5 shrink-0"></i>
+                            <span><strong>Privacidad Garantizada:</strong> Solo los pastores y líderes autorizados leerán tu petición. Bajo ninguna circunstancia será divulgada de manera pública sin tu consentimiento expreso.</span>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gold hover:bg-gold/90 text-white font-bold py-3.5 px-4 rounded-xl text-center flex items-center justify-center gap-2 shadow-lg hover:-translate-y-0.5 transition-all">
+                            <i class="fa-regular fa-paper-plane"></i> Enviar Petición Confidencial
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PASTORAL COUNSELING / SCHEDULER WIDGET PLACEHOLDER -->
+    <section class="py-20 bg-light border-t border-sky/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sm font-bold tracking-wider text-gold uppercase block mb-3">Soporte Espiritual</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mb-4">Agenda una Consejería Pastoral</h2>
+                <p class="text-gray-600">
+                    Nuestros pastores disponen de tiempos dedicados durante la semana para conversar y brindarte guía espiritual. Agenda tu cita de forma directa interactuando con nuestro calendario.
+                </p>
+            </div>
+
+            <!-- Booking Section Grid -->
+            <div class="bg-white border border-sky/15 rounded-3xl p-6 sm:p-8 shadow-xl max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Info Left -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4 text-center lg:text-left">
+                        <div class="h-12 w-12 rounded-xl bg-gold/15 text-gold flex items-center justify-center text-xl mx-auto lg:mx-0">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-navy">¿Cómo funciona?</h3>
+                        <p class="text-gray-600 text-xs leading-relaxed">
+                            Selecciona un día en el calendario que muestre disponibilidad (en verde o azul). Podrás visualizar los horarios de oficina disponibles para una reunión pastoral (presencial o vía Zoom de 45 min).
+                        </p>
+                    </div>
+
+                    <div class="border-t border-sky/10 pt-4 text-xs text-gray-500 space-y-2">
+                        <p class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 block"></span> Días Disponibles
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-200 block"></span> Ocupado / No Laboral
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Google Calendar Representation Right -->
+                <div class="lg:col-span-7 bg-light border border-sky/10 rounded-2xl p-6 shadow-inner relative group min-h-[300px] flex flex-col items-center justify-center text-center">
+                    <!-- Visual representation of an interactive calendar component -->
+                    <i class="fa-solid fa-calendar-check text-4xl text-sky/50 mb-3 group-hover:scale-105 transition-transform"></i>
+                    <h4 class="font-serif font-bold text-sm text-navy">Widget de Google Calendar / Componente Laravel</h4>
+                    <p class="text-xs text-gray-500 max-w-sm mt-1">
+                        Sincronización en tiempo real para visualizar citas disponibles de consejería espiritual privada con los pastores.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & WHATSAPP INTEGRATION -->
+    <footer class="bg-[#040C22] text-gray-400 pt-16 pb-8 border-t border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- CTA WhatsApp Section (Integrated inside footer) -->
+            <div class="bg-gradient-to-r from-navy via-[#071333] to-[#0a1840] rounded-3xl p-8 sm:p-10 border border-white/10 shadow-2xl mb-16 flex flex-col lg:flex-row justify-between items-center gap-8 relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 h-32 w-32 bg-whatsapp/10 rounded-full blur-2xl"></div>
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif text-2xl font-bold text-white mb-2">¿Tienes preguntas o necesitas oración?</h3>
+                    <p class="text-sm text-sky-100/70 max-w-xl">
+                        Nuestros pastores y líderes están listos para escucharte y orar por ti de manera absolutamente privada. Escríbenos directamente por WhatsApp.
+                    </p>
+                </div>
+                <a href="https://wa.me/52123456789" target="_blank" class="bg-whatsapp hover:bg-whatsapp/90 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:shadow-whatsapp/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 text-base shrink-0">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Conversa con un Pastor
+                </a>
+            </div>
+
+            <!-- Footer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Branding & Logo -->
+                <div class="space-y-4">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <img src="./logo.jpeg" alt="Peniel Tequis" class="h-12 w-12 rounded-full object-cover border border-white/10">
+                        <div class="flex flex-col">
+                            <span class="font-serif font-bold text-white text-lg leading-none">Peniel</span>
+                            <span class="text-[10px] font-semibold tracking-wider text-gold uppercase mt-1">Tequisquiapan</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Una comunidad cristiana en Tequisquiapan, Querétaro. Un lugar consagrado a compartir la verdad del evangelio y el amor sanador de Jesús.
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <a href="https://facebook.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="h-10 w-10 rounded-full bg-white/5 hover:bg-white/10 hover:text-gold flex items-center justify-center text-white transition-all" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a href="index.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Inicio</a></li>
+                        <li><a href="quienes-somos.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">¿Quiénes Somos?</a></li>
+                        <li><a href="ministerios.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Ministerios</a></li>
+                        <li><a href="recursos.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Recursos Multimedia</a></li>
+                        <li><a href="donaciones.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Generosidad / Ofrendar</a></li>
+                        <li><a href="contacto.html" class="hover:text-gold hover:translate-x-1 inline-block transition-all">Contacto y Consejería</a></li>
+                    </ul>
+                </div>
+
+                <!-- Meeting Times -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Horarios de Reunión</h4>
+                    <ul class="space-y-3.5 text-sm">
+                        <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                            <div>
+                                <span class="font-medium text-white block">Domingos</span>
+                                <span class="text-xs text-gray-500">Servicio General / Niños</span>
+                            </div>
+                            <span class="text-gold font-semibold">11:00 AM</span>
+                        </li>
+                        <li class="flex justify-between items-start border-b border-white/5 pb-2">
+                            <div>
+                                <span class="font-medium text-white block">Miércoles</span>
+                                <span class="text-xs text-gray-500">Estudio de la Biblia</span>
+                            </div>
+                            <span class="text-gold font-semibold">07:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Official Contact -->
+                <div>
+                    <h4 class="font-serif font-bold text-white text-base mb-6">Información Oficial</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-location-dot text-gold mt-1 shrink-0"></i>
+                            <span>Tequisquiapan, Querétaro, México.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-envelope text-gold mt-1 shrink-0"></i>
+                            <a href="mailto:contacto@penieltequis.org" class="hover:text-white transition-colors">contacto@penieltequis.org</a>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fa-solid fa-phone text-gold mt-1 shrink-0"></i>
+                            <span class="text-gray-300">Oficina: +52 414 123 4567</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Iglesia Cristiana Peniel Tequisquiapan. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white">Aviso de Privacidad</a>
+                    <a href="#" class="hover:text-white">Términos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/52123456789" target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-50 bg-whatsapp hover:bg-whatsapp/90 text-white h-14 w-14 rounded-full shadow-lg hover:shadow-whatsapp/40 flex items-center justify-center text-2xl hover:-translate-y-0.5 transition-all duration-300 group focus:outline-none focus:ring-4 focus:ring-whatsapp/40"
+       aria-label="Conversa con un pastor por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-full mr-3 whitespace-nowrap bg-navy text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 group-focus:opacity-100 pointer-events-none transition-opacity duration-300 hidden sm:block">Conversa con un Pastor</span>
+    </a>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                const isOpen = !menu.classList.contains('hidden');
+                
+                // Toggle Icon
+                if (isOpen) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
