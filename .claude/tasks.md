@@ -203,3 +203,12 @@ Todos los nombres de variables, tablas, columnas, funciones, comentarios deben s
 | 15-01 | Estructura de archivos `lang` | Extraer textos a `lang/es`, claves de traducción | 2026-06-30 | Terminada | 1.5k tokens / $0.0045 |
 | 15-02 | Helper de traducción semiautomática | Proceso para generar borrador `en` desde `es` | 2026-06-30 | Terminada | 1.8k tokens / $0.0054 |
 | 15-03 | Selector de idioma | Middleware de locale + switch (preparado para inglés) | 2026-06-30 | Terminada | 1.5k tokens / $0.0045 |
+
+### Grupo 16 — Mantenimiento post-despliegue
+
+| id tarea | tarea | descripción corta | fecha solicitada | status | costo |
+|---|---|---|---|---|---|
+| 16-01 | Corrección enlaces WhatsApp | Formatear número (regex) y añadir texto pre-rellenado | 2026-07-02 | Terminada | - |
+| 16-02 | Corrección logo dinámico | Reemplazar logo hardcodeado por setting `site_logo` | 2026-07-02 | Terminada | - |
+| 16-03 | Seeders de exportación a PROD | Crear `SettingsImportSeeder` e `InitialDataImportSeeder` | 2026-07-02 | Terminada | - |
+| 16-04 | Soporte Plesk / Nginx | Resolver error 404 mediante reglas Nginx directas | 2026-07-02 | Terminada | - |

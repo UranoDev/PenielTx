@@ -41,9 +41,10 @@ A partir de estos HTML se generan los layouts y componentes Blade necesarios.
 
 Sección de ajustes en el dashboard, almacenada en una tabla `settings` (clave/valor con tipo y grupo) y leída mediante un helper `setting()` con caché. Incluye:
 
-- **Marca:** nombre del sitio, logo, favicon, redes sociales.
+- **Marca:** nombre del sitio, logo, favicon, redes sociales. El logo dinámico reemplaza al estático.
 - **API keys:** Google Maps, YouTube Data API, Stripe.
 - **Hero (home):** título, subtítulo, imagen de fondo, texto y enlace del botón CTA.
+- **WhatsApp:** número limpio dinámicamente para enlaces `wa.me` correctos, incluyendo mensajes pre-rellenados ("Necesito hablar con un Pastor", "Quiero más información de [URL]").
 - **En vivo:** video/canal de YouTube para la transmisión en vivo.
 
 ---
@@ -120,3 +121,5 @@ Las prédicas son configurables (CRUD en dashboard) con enlace/ID de YouTube y f
 - **i18n:** los textos se extraen a archivos `lang/es`; se prepara un proceso/helper para generar borradores en inglés y un selector de idioma (middleware de locale).
 - **Frontend:** se construyen layouts y componentes Blade reutilizables (navbar, footer, CTA, cards, secciones) a partir de los HTML de referencia, respetando la paleta de `paleta.jpeg`.
 - **Backend:** se construyen controladores y modelos para las entidades principales (Servicio, Ministerio, Evento, Reserva, Mensaje, etc.).
+- **Despliegue (Plesk/Nginx):** Si el document root es `public`, se requiere una regla adicional en Nginx (`rewrite ^.*$ /index.php last;`) cuando se usa "FPM application served by nginx".
+- **Migración de Datos:** Se utilizan seeders dedicados (`SettingsImportSeeder`, `InitialDataImportSeeder`) para trasladar la configuración y el contenido inicial (usuarios, localidades, servicios, ministerios, equipo) desde el entorno local hacia producción.
